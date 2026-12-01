@@ -1,5 +1,14 @@
 <Project>
-  <ItemGroup Condition="'$(PublishAot)' == 'true'">
+  <PropertyGroup>
+    <!-- Use the explicit RID if set, otherwise the host OS -->
+    <_KerrorRid>$(RuntimeIdentifier)</_KerrorRid>
+    <_KerrorRid Condition="'$(_KerrorRid)' == '' and $([MSBuild]::IsOSPlatform('Windows'))">win-x64</_KerrorRid>
+    <_KerrorRid Condition="'$(_KerrorRid)' == ''">linux-x64</_KerrorRid>
+    <_KerrorIsWindows Condition="$(_KerrorRid.StartsWith('win'))">true</_KerrorIsWindows>
+  </PropertyGroup>
+
+  <!-- AOT, Linux -->
+  <ItemGroup Condition="'$(PublishAot)' == 'true' and '$(_KerrorIsWindows)' != 'true'">
     <DirectPInvoke Include="kerror" />
     <NativeLibrary Include="$(MSBuildThisFileDirectory)../native/linux-x64/libkerror.a" />
     <LinkerArg Include="-lwayland-client" />
@@ -9,10 +18,20 @@
     <LinkerArg Include="-lXau" />
     <LinkerArg Include="-lXdmcp" />
   </ItemGroup>
-  
-  <Target Name="KatziErrorRemoveSoFromPublish" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(PublishAot)' == 'true'">
+
+  <!-- AOT, Windows -->
+  <ItemGroup Condition="'$(PublishAot)' == 'true' and '$(_KerrorIsWindows)' == 'true'">
+    <DirectPInvoke Include="kerror" />
+    <NativeLibrary Include="$(MSBuildThisFileDirectory)../native/win-x64/kerror.a" />
+    <!-- Add whatever system libs your code uses, for example: -->
+    <NativeLibrary Include="user32.lib" />
+    <NativeLibrary Include="gdi32.lib" />
+  </ItemGroup>
+
+  <!-- Don't ship the dynamic library in an AOT publish -->
+  <Target Name="KatziErrorRemoveNativeFromPublish" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(PublishAot)' == 'true'">
     <ItemGroup>
-      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)' == 'libkerror.so'" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)' == 'libkerror.so' or '%(Filename)%(Extension)' == 'kerror.dll'" />
     </ItemGroup>
   </Target>
 </Project>

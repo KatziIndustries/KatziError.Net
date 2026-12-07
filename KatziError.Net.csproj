@@ -6,11 +6,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsAotCompatible>true</IsAotCompatible>
+
+    <DebugType>None</DebugType>
+    <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
     
   <PropertyGroup>
     <Authors>AaronoLW</Authors>
-    <Version>1.0.3</Version>
+    <Version>1.0.4</Version>
     <Description>KatziError C# bindings</Description>
     <PackageProjectUrl>https://github.com/KatziIndustries/KatziError.Net</PackageProjectUrl>
     <RepositoryUrl>https://github.com/KatziIndustries/KatziError.Net.git</RepositoryUrl>
@@ -27,15 +30,13 @@
     <None Include="buildTransitive/KatziError.targets" Pack="true" PackagePath="buildTransitive/" />
   
     <None Include="native/linux-x64/libkerror.so" Pack="true" PackagePath="runtimes/linux-x64/native/" />
-    <None Include="native/win-x64/kerror.dll"     Pack="true" PackagePath="runtimes/win-x64/native/" />
   
     <None Include="native/linux-x64/libkerror.a"         Pack="true" PackagePath="native/linux-x64/" />
-    <None Include="native/win-x64/kerror.a"     Pack="true" PackagePath="native/win-x64/" />
+    <None Include="native/win-x64/kerror.lib"     Pack="true" PackagePath="native/win-x64/" />
   </ItemGroup>
   
   <ItemGroup>
     <None Include="native/linux-x64/libkerror.so" CopyToOutputDirectory="PreserveNewest" Link="libkerror.so" Visible="false" Condition="$([MSBuild]::IsOSPlatform('Linux'))" />
-    <None Include="native/win-x64/libkerror.dll" CopyToOutputDirectory="PreserveNewest" Link="kerror.dll" Visible="false" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
   </ItemGroup>
   
   <ItemGroup>

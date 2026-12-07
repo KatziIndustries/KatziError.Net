@@ -22,16 +22,14 @@
   <!-- AOT, Windows -->
   <ItemGroup Condition="'$(PublishAot)' == 'true' and '$(_KerrorIsWindows)' == 'true'">
     <DirectPInvoke Include="kerror" />
-    <NativeLibrary Include="$(MSBuildThisFileDirectory)../native/win-x64/kerror.a" />
-    <!-- Add whatever system libs your code uses, for example: -->
+    <NativeLibrary Include="$(MSBuildThisFileDirectory)../native/win-x64/kerror.lib" />
     <NativeLibrary Include="user32.lib" />
     <NativeLibrary Include="gdi32.lib" />
   </ItemGroup>
 
-  <!-- Don't ship the dynamic library in an AOT publish -->
   <Target Name="KatziErrorRemoveNativeFromPublish" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(PublishAot)' == 'true'">
     <ItemGroup>
-      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)' == 'libkerror.so' or '%(Filename)%(Extension)' == 'kerror.dll'" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)' == 'libkerror.so'" />
     </ItemGroup>
   </Target>
 </Project>

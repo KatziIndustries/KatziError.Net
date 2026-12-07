@@ -27,7 +27,7 @@
   </ItemGroup>
   
   <ItemGroup>
-    <None Include="buildTransitive/KatziError.targets" Pack="true" PackagePath="buildTransitive/" />
+    <None Include="buildTransitive/KatziError.Net.targets" Pack="true" PackagePath="buildTransitive/" />
   
     <None Include="native/linux-x64/libkerror.so" Pack="true" PackagePath="runtimes/linux-x64/native/" />
   
